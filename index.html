@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bmi calculator</title>
+    <link rel="stylesheet" href="CSS/bmi.css">
+</head>
+<body>
+    
+<div class="container">
+    <h2>BMI Calculator</h2>
+
+    <input type="number" id="height" placeholder="Enter height (cm)">
+    <input type="number" id="weight" placeholder="Enter weight (kg)">
+
+    <div>
+        <button class="calculate-btn" onclick="calculateBMI()">Calculate</button>
+        <button class="reset-btn" onclick="resetBMI()">Reset</button>
+    </div>
+
+    <div class="result" id="resultBox"></div>
+</div>
+
+<script>
+    function calculateBMI() {
+        const height = document.getElementById("height").value;
+        const weight = document.getElementById("weight").value;
+        const resultBox = document.getElementById("resultBox");
+
+        if (height === "" || weight === "") {
+            resultBox.style.display = "block";
+            resultBox.style.background = "#ffcccc";
+            resultBox.innerText = "Please enter height and weight!";
+            return;
+        }
+
+        const heightInMeter = height / 100;
+        const bmi = (weight / (heightInMeter * heightInMeter)).toFixed(2);
+
+        let category = "";
+
+        if (bmi < 18.5) {
+            category = "Underweight";
+            resultBox.style.background = "#f9d976";
+        } else if (bmi >= 18.5 && bmi < 24.9) {
+            category = "Normal";
+            resultBox.style.background = "#a8e063";
+        } else {
+            category = "Overweight";
+            resultBox.style.background = "#ff9a9e";
+        }
+
+        resultBox.style.display = "block";
+        resultBox.innerText = `Your BMI: ${bmi} (${category})`;
+    }
+
+    function resetBMI() {
+        document.getElementById("height").value = "";
+        document.getElementById("weight").value = "";
+        document.getElementById("resultBox").style.display = "none";
+    }
+</script>
+</body>
+</html>
